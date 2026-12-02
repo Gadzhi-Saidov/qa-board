@@ -1,0 +1,102 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  version: '1.0'
+servers:
+- url: https://api.example.com/orders/v1
+paths:
+  /orders:
+    get:
+      summary: List orders
+      tags:
+      - orders
+      responses:
+        '200':
+          description: '200'
+        '401':
+          description: '401'
+    post:
+      summary: Create order
+      tags:
+      - orders
+      responses:
+        '201':
+          description: '201'
+        '400':
+          description: '400'
+        '401':
+          description: '401'
+        '422':
+          description: '422'
+  /orders/{orderId}:
+    get:
+      summary: Get order
+      tags:
+      - orders
+      responses:
+        '200':
+          description: '200'
+        '401':
+          description: '401'
+        '404':
+          description: '404'
+    patch:
+      summary: Update order
+      tags:
+      - orders
+      responses:
+        '200':
+          description: '200'
+        '400':
+          description: '400'
+        '404':
+          description: '404'
+        '409':
+          description: '409'
+    delete:
+      summary: Cancel order
+      tags:
+      - orders
+      responses:
+        '204':
+          description: '204'
+        '404':
+          description: '404'
+        '409':
+          description: '409'
+  /orders/{orderId}/items:
+    post:
+      summary: Add item
+      tags:
+      - items
+      responses:
+        '201':
+          description: '201'
+        '400':
+          description: '400'
+        '404':
+          description: '404'
+  /orders/{orderId}/pay:
+    post:
+      summary: Pay for order
+      tags:
+      - payments
+      responses:
+        '200':
+          description: '200'
+        '402':
+          description: '402'
+        '404':
+          description: '404'
+        '409':
+          description: '409'
+  /orders/stats:
+    get:
+      summary: Order statistics
+      tags:
+      - reports
+      responses:
+        '200':
+          description: '200'
+        '401':
+          description: '401'

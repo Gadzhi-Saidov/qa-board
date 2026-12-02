@@ -1,0 +1,121 @@
+[
+  {
+    "service": "orders",
+    "method": "GET",
+    "path": "/gateway/orders/v1/orders",
+    "status": 200,
+    "count": 4
+  },
+  {
+    "service": "orders",
+    "method": "GET",
+    "path": "/gateway/orders/v1/orders",
+    "status": 401,
+    "count": 1
+  },
+  {
+    "service": "orders",
+    "method": "POST",
+    "path": "/gateway/orders/v1/orders",
+    "status": 201,
+    "count": 6
+  },
+  {
+    "service": "orders",
+    "method": "POST",
+    "path": "/gateway/orders/v1/orders",
+    "status": 422,
+    "count": 2
+  },
+  {
+    "service": "orders",
+    "method": "GET",
+    "path": "/gateway/orders/v1/orders/1001",
+    "status": 200,
+    "count": 3
+  },
+  {
+    "service": "orders",
+    "method": "GET",
+    "path": "/gateway/orders/v1/orders/999999",
+    "status": 404,
+    "count": 1
+  },
+  {
+    "service": "orders",
+    "method": "GET",
+    "path": "/gateway/orders/v1/orders/stats",
+    "status": 200,
+    "count": 1
+  },
+  {
+    "service": "orders",
+    "method": "DELETE",
+    "path": "/gateway/orders/v1/orders/1001",
+    "status": 204,
+    "count": 2
+  },
+  {
+    "service": "orders",
+    "method": "DELETE",
+    "path": "/gateway/orders/v1/orders/1001",
+    "status": 200,
+    "count": 1
+  },
+  {
+    "service": "orders",
+    "method": "POST",
+    "path": "/gateway/orders/v1/orders/1001/items",
+    "status": 201,
+    "count": 2
+  },
+  {
+    "service": "orders",
+    "method": "POST",
+    "path": "/gateway/orders/v1/orders/1001/pay",
+    "status": 200,
+    "count": 1
+  },
+  {
+    "service": "users",
+    "method": "POST",
+    "path": "/users",
+    "status": 201,
+    "count": 5
+  },
+  {
+    "service": "users",
+    "method": "POST",
+    "path": "/users",
+    "status": 409,
+    "count": 1
+  },
+  {
+    "service": "users",
+    "method": "GET",
+    "path": "/users/{id}",
+    "status": 200,
+    "count": 3
+  },
+  {
+    "service": "users",
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "count": 5
+  },
+  {
+    "service": "users",
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 401,
+    "count": 2
+  },
+  {
+    "service": "users",
+    "method": "GET",
+    "path": "/users/me",
+    "status": 200,
+    "count": 1
+  }
+]

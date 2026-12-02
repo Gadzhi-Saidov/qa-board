@@ -1,0 +1,91 @@
+name: QA Board
+description: Swagger coverage + test results dashboard, rebuilt after every run and published to GitHub Pages
+author: Gadzhi Saidov
+branding:
+  icon: bar-chart-2
+  color: blue
+
+inputs:
+  config:
+    description: Path to qa-board.json (service catalog, OpenAPI URLs, coverage targets)
+    default: qa-board.json
+  calls-dir:
+    description: Folder with calls-*.json written by the coverage tracker
+    default: qa-board-results/calls
+  allure-results:
+    description: Folder with allure-results; if it exists, the Allure report is generated and linked from the board
+    default: allure-results
+  allure-summary:
+    description: Use an existing Allure summary.json instead of generating the report (optional)
+    default: ""
+  publish:
+    description: Publish the site to GitHub Pages (gh-pages branch)
+    default: "true"
+  fail-below-target:
+    description: Fail the step if a service is below its coverage target
+    default: "false"
+  github-token:
+    description: Token used to push to gh-pages
+    default: ${{ github.token }}
+  python-version:
+    description: Python used to run qa-board
+    default: "3.12"
+
+outputs:
+  url:
+    description: URL of the published board
+    value: ${{ steps.url.outputs.url }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install qa-board
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+
+    - name: Previous run (history for trends)
+      uses: actions/checkout@v7
+      continue-on-error: true
+      with:
+        ref: gh-pages
+        path: .qa-board-prev
+
+    - name: Allure report
+      shell: bash
+      run: |
+        if [ ! -d "${{ inputs.allure-results }}" ]; then echo "no allure results, skipping"; exit 0; fi
+        mkdir -p "${{ inputs.allure-results }}/history"
+        cp -r .qa-board-prev/allure/history/. "${{ inputs.allure-results }}/history/" 2>/dev/null || true
+        if ! command -v java >/dev/null; then sudo apt-get install -y -qq default-jre-headless >/dev/null; fi
+        npx --yes allure-commandline@2.46.2 generate "${{ inputs.allure-results }}" -o qa-board-site/allure --clean
+
+    - name: Build QA Board
+      shell: bash
+      run: |
+        ARGS=(--config "${{ inputs.config }}" --calls "${{ inputs.calls-dir }}" --out qa-board-site
+              --history .qa-board-prev/history.json)
+        SUMMARY="${{ inputs.allure-summary }}"
+        [ -z "$SUMMARY" ] && SUMMARY=qa-board-site/allure/widgets/summary.json
+        [ -f "$SUMMARY" ] && ARGS+=(--allure-summary "$SUMMARY")
+        [ "${{ inputs.fail-below-target }}" = "true" ] && ARGS+=(--fail-below-target)
+        qa-board run "${ARGS[@]}"
+        for f in qa-board-site/coverage/*/summary.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+
+    - name: Publish to GitHub Pages
+      if: inputs.publish == 'true'
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ inputs.github-token }}
+        publish_dir: qa-board-site
+
+    - id: url
+      shell: bash
+      run: |
+        owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+        url="https://${owner,,}.github.io/${repo}/"
+        echo "url=$url" >> "$GITHUB_OUTPUT"
+        echo "### 📊 QA Board: $url" >> "$GITHUB_STEP_SUMMARY"

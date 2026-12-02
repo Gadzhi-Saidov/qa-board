@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -v
+
+  # the action tests itself: builds the demo board from examples/ and publishes it
+  demo:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: board
+        uses: ./
+        with:
+          config: examples/qa-board.json
+          calls-dir: examples/calls
+          allure-summary: examples/allure-summary.json
+      - run: echo "Board published to ${{ steps.board.outputs.url }}"

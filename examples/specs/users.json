@@ -1,0 +1,101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Users API",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com/users/v1"
+    }
+  ],
+  "paths": {
+    "/users": {
+      "post": {
+        "summary": "Register",
+        "tags": [
+          "users"
+        ],
+        "responses": {
+          "201": {
+            "description": "201"
+          },
+          "400": {
+            "description": "400"
+          },
+          "409": {
+            "description": "409"
+          }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "summary": "Get user",
+        "tags": [
+          "users"
+        ],
+        "responses": {
+          "200": {
+            "description": "200"
+          },
+          "404": {
+            "description": "404"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update user",
+        "tags": [
+          "users"
+        ],
+        "responses": {
+          "200": {
+            "description": "200"
+          },
+          "400": {
+            "description": "400"
+          },
+          "404": {
+            "description": "404"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Log in",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "200"
+          },
+          "401": {
+            "description": "401"
+          },
+          "429": {
+            "description": "429"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Refresh token",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "200"
+          },
+          "401": {
+            "description": "401"
+          }
+        }
+      }
+    }
+  }
+}

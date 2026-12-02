@@ -1,0 +1,51 @@
+# QA Board for GitLab CI: coverage + test results dashboard published to GitLab Pages.
+#
+# In your .gitlab-ci.yml:
+#
+#   include:
+#     - remote: https://raw.githubusercontent.com/Gadzhi-Saidov/qa-board/v1/gitlab/qa-board.gitlab-ci.yml
+#
+#   api-tests:
+#     stage: test
+#     script: pytest                      # writes allure-results/ and qa-board-results/calls/
+#     artifacts:
+#       when: always
+#       paths: [allure-results, qa-board-results]
+#
+# The `pages` job below takes those artifacts, builds the board and publishes it to
+# $CI_PAGES_URL after every pipeline on the default branch (and on schedules you create in
+# Build > Pipeline schedules). Override any variable or the job's `stage` / `needs` if required.
+
+variables:
+  QA_BOARD_VERSION: "v1"
+  QA_BOARD_CONFIG: "qa-board.json"
+  QA_BOARD_CALLS_DIR: "qa-board-results/calls"
+  QA_BOARD_ALLURE_RESULTS: "allure-results"
+  QA_BOARD_ALLURE_VERSION: "2.46.2"
+  QA_BOARD_FAIL_BELOW_TARGET: "false"
+
+pages:
+  stage: deploy
+  image: python:3.12-slim
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends curl git default-jre-headless > /dev/null
+    - pip install --quiet "git+https://github.com/Gadzhi-Saidov/qa-board@${QA_BOARD_VERSION}"
+  script:
+    # previous run: history for the trend graph (no history on the first run is fine)
+    - curl -sfL "${CI_PAGES_URL}/history.json" -o .qa-board-history.json || echo "first run, no history"
+    - |
+      if [ -d "$QA_BOARD_ALLURE_RESULTS" ]; then
+        curl -sfL "https://github.com/allure-framework/allure2/releases/download/${QA_BOARD_ALLURE_VERSION}/allure-${QA_BOARD_ALLURE_VERSION}.tgz" | tar -xz -C /opt
+        /opt/allure-${QA_BOARD_ALLURE_VERSION}/bin/allure generate "$QA_BOARD_ALLURE_RESULTS" -o public/allure --clean
+      fi
+    - ARGS="--config $QA_BOARD_CONFIG --calls $QA_BOARD_CALLS_DIR --out public --history .qa-board-history.json"
+    - '[ -f public/allure/widgets/summary.json ] && ARGS="$ARGS --allure-summary public/allure/widgets/summary.json"'
+    - '[ "$QA_BOARD_FAIL_BELOW_TARGET" = "true" ] && ARGS="$ARGS --fail-below-target"'
+    - qa-board run $ARGS
+    - echo "QA Board -> $CI_PAGES_URL"
+  artifacts:
+    paths:
+      - public

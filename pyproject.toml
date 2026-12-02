@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qa-board"
+version = "1.0.0"
+description = "Swagger coverage + test results dashboard for API test projects, rebuilt by CI (GitHub Actions, GitLab CI)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.6", "httpx>=0.27"]
+
+[project.scripts]
+qa-board = "qa_board.cli:main"
+
+[project.entry-points.pytest11]
+qa_board = "qa_board.pytest_plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qa_board = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

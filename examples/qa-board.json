@@ -1,0 +1,32 @@
+{
+  "title": "QA Board",
+  "project": "Demo shop (example data)",
+  "repository": "https://github.com/Gadzhi-Saidov/qa-board",
+  "coverage_target": 80,
+  "services": [
+    {
+      "key": "orders",
+      "name": "Orders API",
+      "description": "Orders, items and payments",
+      "env": "staging",
+      "mark": "orders",
+      "openapi": "examples/specs/orders.yaml",
+      "strip_prefix": "/gateway"
+    },
+    {
+      "key": "users",
+      "name": "Users API",
+      "description": "Registration and auth",
+      "env": "staging",
+      "mark": "users",
+      "openapi": "examples/specs/users.json"
+    },
+    {
+      "key": "notifications",
+      "name": "Notifications API",
+      "description": "Email / push, tests not connected yet",
+      "env": "staging",
+      "mark": "notifications"
+    }
+  ]
+}

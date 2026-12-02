@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Board</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #14171f; --muted: #646b7a; --line: #e3e6ec;
+    --ok: #12805c; --ok-bg: #e3f6ee; --bad: #c2362f; --bad-bg: #fdebea; --warn: #9a6500; --warn-bg: #fff4d6;
+    --accent: #3157d5; --accent-2: #12805c;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --card: #171b23; --ink: #e8ebf1; --muted: #9aa3b2; --line: #272d38;
+      --ok: #4cc38a; --ok-bg: #12301f; --bad: #ff7b72; --bad-bg: #3a1716; --warn: #e3b341; --warn-bg: #33270b;
+      --accent: #7c9bff; --accent-2: #4cc38a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin-top: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card);
+             padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .grid { display: grid; gap: 14px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .value { font: 600 28px/1.2 var(--mono); margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .kpi .hint { color: var(--muted); font-size: 12px; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 8px; position: relative; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .bar > b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink); opacity: .45; }
+  h2 { font-size: 15px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h2 small { color: var(--muted); font-weight: 400; }
+  .two { grid-template-columns: 1.4fr 1fr; margin-bottom: 14px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  svg text { fill: var(--muted); font: 11px var(--mono); }
+  .legend { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .svc { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .svc .top { display: flex; justify-content: space-between; gap: 10px; }
+  .svc .name { font-weight: 600; } .svc .meta { color: var(--muted); font-size: 12px; }
+  .svc .pct { font: 600 20px var(--mono); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: var(--mono); font-size: 13px; }
+  .m { font: 700 12px var(--mono); }
+  .GET { color: #3157d5; } .POST { color: #12805c; } .PUT { color: #9a6500; } .DELETE { color: #c2362f; } .PATCH { color: #7a3fc2; }
+  .code { display: inline-block; font: 12px var(--mono); padding: 0 6px; border-radius: 4px; margin: 1px 2px 1px 0; }
+  .code.ok { background: var(--ok-bg); color: var(--ok); } .code.no { background: var(--bad-bg); color: var(--bad); }
+  .code.drift { background: var(--warn-bg); color: var(--warn); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools input { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 6px 10px; min-width: 200px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 10px; cursor: pointer; font: inherit; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .muted { color: var(--muted); }
+  .runs td, .runs th { font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 18px; text-align: center; }
+  .empty { color: var(--muted); padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">QA Board</h1>
+      <div class="sub" id="subtitle">Loading…</div>
+    </div>
+    <nav class="links" id="links"></nav>
+  </header>
+
+  <section class="grid kpis" id="kpis"></section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Trend <span class="legend">
+        <span><i style="background:var(--accent)"></i>operation coverage</span>
+        <span><i style="background:var(--accent-2)"></i>pass rate</span></span></h2>
+      <div id="trend"></div>
+    </div>
+    <div class="card">
+      <h2>Services <small id="svc-count"></small></h2>
+      <div id="services"></div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Coverage by module</h2>
+      <table id="modules"></table>
+    </div>
+    <div class="card">
+      <h2>Recent runs</h2>
+      <table class="runs" id="runs"></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Endpoints
+      <span class="tools">
+        <input id="q" type="search" placeholder="Filter by path or summary">
+        <span class="seg" id="filter">
+          <button data-f="all" class="on">All</button>
+          <button data-f="missing">Missing codes</button>
+          <button data-f="uncovered">Not called</button>
+          <button data-f="drift">Not in spec</button>
+        </span>
+      </span>
+    </h2>
+    <table id="endpoints"></table>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (v) => (v ?? 0).toFixed(v % 1 ? 1 : 0) + "%";
+const fmtDate = (iso) => new Date(iso).toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"});
+const fmtDur = (ms) => ms >= 60000 ? `${Math.floor(ms / 60000)}m ${Math.round(ms % 60000 / 1000)}s` : `${(ms / 1000).toFixed(1)}s`;
+
+async function load(name, fallback) {
+  try { const r = await fetch(name, {cache: "no-store"}); return r.ok ? await r.json() : fallback; }
+  catch { return fallback; }
+}
+
+function kpi(label, value, hint, bar, target) {
+  const barHtml = bar == null ? "" :
+    `<div class="bar"><i style="width:${Math.min(bar, 100)}%"></i>${target ? `<b style="left:${target}%"></b>` : ""}</div>`;
+  return `<div class="card kpi"><div class="label">${label}</div><div class="value">${value}</div>
+          <div class="hint">${hint}</div>${barHtml}</div>`;
+}
+
+function trendChart(history) {
+  if (history.length < 2) return `<div class="empty">The trend appears after the second run.</div>`;
+  const W = 640, H = 200, P = {l: 34, r: 10, t: 10, b: 24};
+  const xs = (i) => P.l + i * (W - P.l - P.r) / (history.length - 1);
+  const ys = (v) => P.t + (100 - v) * (H - P.t - P.b) / 100;
+  const series = (fn, color) => {
+    const pts = history.map((h, i) => `${xs(i).toFixed(1)},${ys(fn(h)).toFixed(1)}`).join(" ");
+    return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>` +
+      history.map((h, i) => `<circle cx="${xs(i)}" cy="${ys(fn(h))}" r="2.5" fill="${color}"><title>#${h.number} ${fmtDate(h.date)}: ${pct(fn(h))}</title></circle>`).join("");
+  };
+  const firstCov = (h) => { const v = Object.values(h.coverage || {}).map((c) => c.operations);
+                            return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  const grid = [0, 25, 50, 75, 100].map((v) =>
+    `<line x1="${P.l}" x2="${W - P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="4" y="${ys(v) + 4}">${v}%</text>`).join("");
+  const labels = history.map((h, i) => (i % Math.ceil(history.length / 8) === 0 || i === history.length - 1)
+    ? `<text x="${xs(i)}" y="${H - 6}" text-anchor="middle">#${h.number}</text>` : "").join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Coverage and pass rate by run">${grid}${labels}
+    ${series(firstCov, "var(--accent)")}${series((h) => h.tests.pass_rate, "var(--accent-2)")}</svg>`;
+}
+
+function codes(list, cls) { return list.map((c) => `<span class="code ${cls}">${c}</span>`).join("") || `<span class="muted">—</span>`; }
+
+(async function render() {
+  const data = await load("data.json", null);
+  const history = await load("history.json", []);
+  if (!data) { document.getElementById("subtitle").textContent = "No data yet: the board is published by CI after the first run."; return; }
+  const {config, run, tests, services} = data;
+  const target = config.coverage_target || 0;
+  document.title = `${config.title} · ${config.project}`;
+  document.getElementById("title").textContent = config.title;
+  const ok = tests.failed + tests.broken === 0;
+  document.getElementById("subtitle").innerHTML =
+    `${esc(config.project)} · run #${run.number} · ${fmtDate(run.date)} · <code>${esc(run.commit)}</code> ` +
+    `<span class="pill ${ok ? "ok" : "bad"}">${ok ? "● passing" : "● failing"}</span>`;
+
+  const links = [["Allure report", config.allure], ["Coverage details", config.coverage_details],
+                 ["CI run", run.url], ["Repository", config.repository]].filter(([, href]) => href);
+  document.getElementById("links").innerHTML = links.map(([t, h]) => `<a href="${esc(h)}">${t}</a>`).join("");
+
+  // totals across all connected services
+  const sum = (field) => services.filter((s) => s.connected).reduce((a, s) => {
+    a.covered += s.coverage[field].covered; a.total += s.coverage[field].total; return a; }, {covered: 0, total: 0});
+  const withPct = (t) => t.total ? {...t, percent: Math.round(1000 * t.covered / t.total) / 10} : null;
+  const ops = withPct(sum("operations")), sc = withPct(sum("status_codes"));
+  document.getElementById("kpis").innerHTML = [
+    kpi("Operation coverage", ops ? pct(ops.percent) : "—", ops ? `${ops.covered}/${ops.total} operations · target ${target}%` : "no data", ops?.percent, target),
+    kpi("Status code coverage", sc ? pct(sc.percent) : "—", sc ? `${sc.covered}/${sc.total} documented responses` : "no data", sc?.percent),
+    kpi("Tests", `${tests.passed}/${tests.total - tests.skipped}`, `pass rate ${pct(tests.pass_rate)} · ${tests.skipped} xfail / skipped`, tests.pass_rate),
+    kpi("Failed", tests.failed + tests.broken, tests.failed + tests.broken ? "see the Allure report" : "nothing to triage"),
+    kpi("Duration", fmtDur(tests.duration_ms), `trigger: ${esc(run.trigger)} · ${esc(run.branch)}`),
+  ].join("");
+
+  document.getElementById("trend").innerHTML = trendChart(history);
+
+  document.getElementById("svc-count").textContent = `${services.filter((s) => s.connected).length}/${services.length} connected`;
+  document.getElementById("services").innerHTML = services.map((s) => {
+    const p = s.coverage?.operations.percent;
+    const state = !s.connected ? `<span class="pill warn">no report</span>` :
+      p >= target ? `<span class="pill ok">on target</span>` : `<span class="pill bad">below ${target}%</span>`;
+    const name = s.connected ? `<a href="coverage/${encodeURIComponent(s.key)}/" style="color:inherit">${esc(s.name)}</a>` : esc(s.name);
+    return `<div class="svc"><div class="top"><div><div class="name">${name} ${state}</div>
+      <div class="meta">key <code>${esc(s.key)}</code>${s.env ? " · " + esc(s.env) : ""}${s.mark ? ` · mark <code>${esc(s.mark)}</code>` : ""}</div>
+      <div class="meta">${esc(s.description)}</div></div><div class="pct">${s.connected ? pct(p) : "—"}</div></div>
+      <div class="bar"><i style="width:${p || 0}%"></i><b style="left:${target}%"></b></div></div>`;
+  }).join("") || `<div class="empty">No services in qa-board.json</div>`;
+
+  const endpoints = services.flatMap((s) => (s.coverage?.endpoints || []).map((e) => ({...e, service: s.key})));
+  const modules = {};
+  for (const e of endpoints) {
+    const m = (modules[e.tag] ??= {ops: 0, called: 0, codes: 0, covered: 0});
+    m.ops++; m.called += e.calls > 0; m.codes += e.documented.length; m.covered += e.covered.length;
+  }
+  document.getElementById("modules").innerHTML = `<tr><th>Module</th><th>Operations</th><th>Status codes</th><th></th></tr>` +
+    Object.entries(modules).map(([name, m]) => {
+      const p = m.codes ? 100 * m.covered / m.codes : 0;
+      return `<tr><td><b>${esc(name)}</b></td><td><code>${m.called}/${m.ops}</code></td><td><code>${m.covered}/${m.codes}</code></td>
+        <td style="width:35%"><div class="bar" style="margin-top:7px"><i style="width:${p}%"></i></div></td></tr>`;
+    }).join("");
+
+  document.getElementById("runs").innerHTML = `<tr><th>Run</th><th>Date</th><th>Tests</th><th>Coverage</th></tr>` +
+    history.slice(-8).reverse().map((h) => {
+      const bad = h.tests.failed + h.tests.broken;
+      const cov = Object.values(h.coverage || {})[0]?.operations;
+      const num = h.url ? `<a href="${esc(h.url)}">#${h.number}</a>` : `#${h.number}`;
+      return `<tr><td>${num}</td><td class="muted">${fmtDate(h.date)}</td>
+        <td><span class="pill ${bad ? "bad" : "ok"}">${h.tests.passed}/${h.tests.total - h.tests.skipped}</span></td>
+        <td><code>${cov == null ? "—" : pct(cov)}</code></td></tr>`;
+    }).join("");
+
+  let filter = "all";
+  const table = document.getElementById("endpoints");
+  const draw = () => {
+    const q = document.getElementById("q").value.toLowerCase();
+    const rows = endpoints.filter((e) => {
+      const missing = e.documented.filter((c) => !e.covered.includes(c));
+      if (filter === "missing" && !missing.length) return false;
+      if (filter === "uncovered" && e.calls) return false;
+      if (filter === "drift" && !e.undocumented.length) return false;
+      return !q || (e.path + " " + e.summary).toLowerCase().includes(q);
+    });
+    table.innerHTML = `<tr><th>Method</th><th>Path</th><th>Covered</th><th>Not covered</th><th>Not in spec</th><th>Calls</th></tr>` +
+      (rows.map((e) => `<tr><td class="m ${e.method}">${e.method}</td>
+        <td><code>${esc(e.path)}</code><div class="muted" style="font-size:12px">${esc(e.summary)}</div></td>
+        <td>${codes(e.covered, "ok")}</td><td>${codes(e.documented.filter((c) => !e.covered.includes(c)), "no")}</td>
+        <td>${codes(e.undocumented, "drift")}</td><td><code>${e.calls}</code></td></tr>`).join("")
+       || `<tr><td colspan="6" class="empty">Nothing matches the filter</td></tr>`);
+  };
+  document.getElementById("q").addEventListener("input", draw);
+  document.getElementById("filter").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll("#filter button").forEach((x) => x.classList.toggle("on", x === b));
+    draw();
+  });
+  draw();
+
+  document.getElementById("footer").innerHTML =
+    `Generated by CI after every run and daily on schedule · ${history.length} runs in history · ` +
+    `<a href="data.json">data.json</a> · <a href="history.json">history.json</a>`;
+})();
+</script>
+</body>
+</html>
