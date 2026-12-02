@@ -159,7 +159,7 @@ function trendChart(history) {
   const grid = [0, 25, 50, 75, 100].map((v) =>
     `<line x1="${P.l}" x2="${W - P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="4" y="${ys(v) + 4}">${v}%</text>`).join("");
   const labels = history.map((h, i) => (i % Math.ceil(history.length / 8) === 0 || i === history.length - 1)
-    ? `<text x="${xs(i)}" y="${H - 6}" text-anchor="middle">#${h.number}</text>` : "").join("");
+    ? `<text x="${xs(i)}" y="${H - 6}" text-anchor="${i === history.length - 1 ? "end" : i === 0 ? "start" : "middle"}">#${h.number}</text>` : "").join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Coverage and pass rate by run">${grid}${labels}
     ${series(firstCov, "var(--accent)")}${series((h) => h.tests.pass_rate, "var(--accent-2)")}</svg>`;
 }
