@@ -7,6 +7,8 @@ test results, the trend across runs, a service catalog and an endpoint table wit
 It is rebuilt by CI after every run and published to GitHub Pages or GitLab Pages: **no server, no database,
 nobody has to update it by hand.**
 
+![QA Board](docs/qa-board.png)
+
 **Live demo:** https://gadzhi-saidov.github.io/qa-board/ (example data) ·
 **In a real project:** [api-test-framework board](https://gadzhi-saidov.github.io/api-test-framework/)
 
