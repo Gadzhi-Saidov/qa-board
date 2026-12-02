@@ -35,4 +35,7 @@ jobs:
           config: examples/qa-board.json
           calls-dir: examples/calls
           allure-summary: examples/allure-summary.json
+          history: examples/history.json
+        env:
+          QA_BOARD_RUN_NUMBER: "109" # the demo always shows example runs #101-108 + this one
       - run: echo "Board published to ${{ steps.board.outputs.url }}"

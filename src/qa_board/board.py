@@ -20,6 +20,13 @@ def read_json(path: str | Path | None, default):
 def run_meta() -> dict:
     """Run metadata from GitHub Actions or GitLab CI variables (falls back to a local run)."""
     env = os.getenv
+    meta = _ci_meta(env)
+    if env("QA_BOARD_RUN_NUMBER"):  # any other CI (Jenkins, TeamCity...) or a fixed number for demos
+        meta["number"] = int(env("QA_BOARD_RUN_NUMBER"))
+    return meta
+
+
+def _ci_meta(env) -> dict:
     if env("GITLAB_CI"):
         return {
             "number": int(env("CI_PIPELINE_IID", "0")),

@@ -149,6 +149,7 @@ qa-board build    --config qa-board.json --coverage coverage-report.json --out s
 | First run, no history | a new history is started |
 | Spec URL is down | the step fails loudly: coverage without a spec would be a lie |
 | Service has no calls yet | shown as "no report" in the catalog, the rest of the board works |
+| Jenkins, TeamCity or another CI | set `QA_BOARD_RUN_NUMBER` (run number for the history), the rest works the same |
 | Scheduled runs in an inactive public repo | GitHub pauses schedules after 60 days without commits: re-enable in the Actions tab |
 
 ## Development

@@ -18,6 +18,9 @@ inputs:
   allure-summary:
     description: Use an existing Allure summary.json instead of generating the report (optional)
     default: ""
+  history:
+    description: history.json to continue (default - the one published on gh-pages)
+    default: ""
   publish:
     description: Publish the site to GitHub Pages (gh-pages branch)
     default: "true"
@@ -67,7 +70,7 @@ runs:
       shell: bash
       run: |
         ARGS=(--config "${{ inputs.config }}" --calls "${{ inputs.calls-dir }}" --out qa-board-site
-              --history .qa-board-prev/history.json)
+              --history "${{ inputs.history || '.qa-board-prev/history.json' }}")
         SUMMARY="${{ inputs.allure-summary }}"
         [ -z "$SUMMARY" ] && SUMMARY=qa-board-site/allure/widgets/summary.json
         [ -f "$SUMMARY" ] && ARGS+=(--allure-summary "$SUMMARY")
