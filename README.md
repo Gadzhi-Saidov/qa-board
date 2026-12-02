@@ -40,6 +40,7 @@ history.json of the previous run (from Pages) ────┘        └─ inde
    # any httpx client: every request is tracked automatically
    http = httpx.Client(base_url=URL, event_hooks={"response": [qa_board.httpx_event_hook("petstore")]})
 
+
    # or explicitly, with the exact template from the spec
    @qa_board.track("GET", "/pet/{petId}", service="petstore")
    def get_pet(self, pet_id): ...
