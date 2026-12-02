@@ -1,0 +1,93 @@
+{
+  "service": "users",
+  "spec": "examples/specs/users.json",
+  "operations": {
+    "covered": 3,
+    "total": 5,
+    "percent": 60.0
+  },
+  "status_codes": {
+    "covered": 5,
+    "total": 13,
+    "percent": 38.5
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/users",
+      "summary": "Register",
+      "tag": "users",
+      "documented": [
+        201,
+        400,
+        409
+      ],
+      "covered": [
+        201,
+        409
+      ],
+      "undocumented": [],
+      "calls": 6
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}",
+      "summary": "Get user",
+      "tag": "users",
+      "documented": [
+        200,
+        404
+      ],
+      "covered": [
+        200
+      ],
+      "undocumented": [],
+      "calls": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/users/{id}",
+      "summary": "Update user",
+      "tag": "users",
+      "documented": [
+        200,
+        400,
+        404
+      ],
+      "covered": [],
+      "undocumented": [],
+      "calls": 0
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "summary": "Log in",
+      "tag": "auth",
+      "documented": [
+        200,
+        401,
+        429
+      ],
+      "covered": [
+        200,
+        401
+      ],
+      "undocumented": [],
+      "calls": 7
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh",
+      "summary": "Refresh token",
+      "tag": "auth",
+      "documented": [
+        200,
+        401
+      ],
+      "covered": [],
+      "undocumented": [],
+      "calls": 0
+    }
+  ],
+  "unmatched_calls": {}
+}

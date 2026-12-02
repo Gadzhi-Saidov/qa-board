@@ -1,0 +1,149 @@
+{
+  "service": "orders",
+  "spec": "examples/specs/orders.yaml",
+  "operations": {
+    "covered": 7,
+    "total": 8,
+    "percent": 87.5
+  },
+  "status_codes": {
+    "covered": 10,
+    "total": 25,
+    "percent": 40.0
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders",
+      "summary": "List orders",
+      "tag": "orders",
+      "documented": [
+        200,
+        401
+      ],
+      "covered": [
+        200,
+        401
+      ],
+      "undocumented": [],
+      "calls": 5
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "summary": "Create order",
+      "tag": "orders",
+      "documented": [
+        201,
+        400,
+        401,
+        422
+      ],
+      "covered": [
+        201,
+        422
+      ],
+      "undocumented": [],
+      "calls": 8
+    },
+    {
+      "method": "GET",
+      "path": "/orders/{orderId}",
+      "summary": "Get order",
+      "tag": "orders",
+      "documented": [
+        200,
+        401,
+        404
+      ],
+      "covered": [
+        200,
+        404
+      ],
+      "undocumented": [],
+      "calls": 4
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/{orderId}",
+      "summary": "Update order",
+      "tag": "orders",
+      "documented": [
+        200,
+        400,
+        404,
+        409
+      ],
+      "covered": [],
+      "undocumented": [],
+      "calls": 0
+    },
+    {
+      "method": "DELETE",
+      "path": "/orders/{orderId}",
+      "summary": "Cancel order",
+      "tag": "orders",
+      "documented": [
+        204,
+        404,
+        409
+      ],
+      "covered": [
+        204
+      ],
+      "undocumented": [
+        200
+      ],
+      "calls": 3
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/items",
+      "summary": "Add item",
+      "tag": "items",
+      "documented": [
+        201,
+        400,
+        404
+      ],
+      "covered": [
+        201
+      ],
+      "undocumented": [],
+      "calls": 2
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/pay",
+      "summary": "Pay for order",
+      "tag": "payments",
+      "documented": [
+        200,
+        402,
+        404,
+        409
+      ],
+      "covered": [
+        200
+      ],
+      "undocumented": [],
+      "calls": 1
+    },
+    {
+      "method": "GET",
+      "path": "/orders/stats",
+      "summary": "Order statistics",
+      "tag": "reports",
+      "documented": [
+        200,
+        401
+      ],
+      "covered": [
+        200
+      ],
+      "undocumented": [],
+      "calls": 1
+    }
+  ],
+  "unmatched_calls": {}
+}

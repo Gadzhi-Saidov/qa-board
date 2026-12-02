@@ -1,0 +1,324 @@
+{
+  "config": {
+    "title": "QA Board",
+    "project": "Demo shop (example data)",
+    "repository": "https://github.com/Gadzhi-Saidov/qa-board",
+    "coverage_target": 80,
+    "services": [
+      {
+        "key": "orders",
+        "name": "Orders API",
+        "description": "Orders, items and payments",
+        "env": "staging",
+        "mark": "orders",
+        "openapi": "examples/specs/orders.yaml",
+        "strip_prefix": "/gateway"
+      },
+      {
+        "key": "users",
+        "name": "Users API",
+        "description": "Registration and auth",
+        "env": "staging",
+        "mark": "users",
+        "openapi": "examples/specs/users.json"
+      },
+      {
+        "key": "notifications",
+        "name": "Notifications API",
+        "description": "Email / push, tests not connected yet",
+        "env": "staging",
+        "mark": "notifications"
+      }
+    ]
+  },
+  "run": {
+    "number": 3,
+    "date": "2026-12-02T12:18:01+00:00",
+    "commit": "5c6dcf9",
+    "branch": "main",
+    "trigger": "push",
+    "url": "https://github.com/Gadzhi-Saidov/qa-board/actions/runs/46879565060"
+  },
+  "tests": {
+    "passed": 37,
+    "failed": 1,
+    "broken": 0,
+    "skipped": 2,
+    "unknown": 0,
+    "total": 40,
+    "duration_ms": 48200,
+    "pass_rate": 97.4
+  },
+  "services": [
+    {
+      "key": "orders",
+      "name": "Orders API",
+      "description": "Orders, items and payments",
+      "env": "staging",
+      "mark": "orders",
+      "openapi": "examples/specs/orders.yaml",
+      "strip_prefix": "/gateway",
+      "coverage": {
+        "service": "orders",
+        "spec": "examples/specs/orders.yaml",
+        "operations": {
+          "covered": 7,
+          "total": 8,
+          "percent": 87.5
+        },
+        "status_codes": {
+          "covered": 10,
+          "total": 25,
+          "percent": 40.0
+        },
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/orders",
+            "summary": "List orders",
+            "tag": "orders",
+            "documented": [
+              200,
+              401
+            ],
+            "covered": [
+              200,
+              401
+            ],
+            "undocumented": [],
+            "calls": 5
+          },
+          {
+            "method": "POST",
+            "path": "/orders",
+            "summary": "Create order",
+            "tag": "orders",
+            "documented": [
+              201,
+              400,
+              401,
+              422
+            ],
+            "covered": [
+              201,
+              422
+            ],
+            "undocumented": [],
+            "calls": 8
+          },
+          {
+            "method": "GET",
+            "path": "/orders/{orderId}",
+            "summary": "Get order",
+            "tag": "orders",
+            "documented": [
+              200,
+              401,
+              404
+            ],
+            "covered": [
+              200,
+              404
+            ],
+            "undocumented": [],
+            "calls": 4
+          },
+          {
+            "method": "PATCH",
+            "path": "/orders/{orderId}",
+            "summary": "Update order",
+            "tag": "orders",
+            "documented": [
+              200,
+              400,
+              404,
+              409
+            ],
+            "covered": [],
+            "undocumented": [],
+            "calls": 0
+          },
+          {
+            "method": "DELETE",
+            "path": "/orders/{orderId}",
+            "summary": "Cancel order",
+            "tag": "orders",
+            "documented": [
+              204,
+              404,
+              409
+            ],
+            "covered": [
+              204
+            ],
+            "undocumented": [
+              200
+            ],
+            "calls": 3
+          },
+          {
+            "method": "POST",
+            "path": "/orders/{orderId}/items",
+            "summary": "Add item",
+            "tag": "items",
+            "documented": [
+              201,
+              400,
+              404
+            ],
+            "covered": [
+              201
+            ],
+            "undocumented": [],
+            "calls": 2
+          },
+          {
+            "method": "POST",
+            "path": "/orders/{orderId}/pay",
+            "summary": "Pay for order",
+            "tag": "payments",
+            "documented": [
+              200,
+              402,
+              404,
+              409
+            ],
+            "covered": [
+              200
+            ],
+            "undocumented": [],
+            "calls": 1
+          },
+          {
+            "method": "GET",
+            "path": "/orders/stats",
+            "summary": "Order statistics",
+            "tag": "reports",
+            "documented": [
+              200,
+              401
+            ],
+            "covered": [
+              200
+            ],
+            "undocumented": [],
+            "calls": 1
+          }
+        ],
+        "unmatched_calls": {}
+      },
+      "connected": true
+    },
+    {
+      "key": "users",
+      "name": "Users API",
+      "description": "Registration and auth",
+      "env": "staging",
+      "mark": "users",
+      "openapi": "examples/specs/users.json",
+      "coverage": {
+        "service": "users",
+        "spec": "examples/specs/users.json",
+        "operations": {
+          "covered": 3,
+          "total": 5,
+          "percent": 60.0
+        },
+        "status_codes": {
+          "covered": 5,
+          "total": 13,
+          "percent": 38.5
+        },
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/users",
+            "summary": "Register",
+            "tag": "users",
+            "documented": [
+              201,
+              400,
+              409
+            ],
+            "covered": [
+              201,
+              409
+            ],
+            "undocumented": [],
+            "calls": 6
+          },
+          {
+            "method": "GET",
+            "path": "/users/{id}",
+            "summary": "Get user",
+            "tag": "users",
+            "documented": [
+              200,
+              404
+            ],
+            "covered": [
+              200
+            ],
+            "undocumented": [],
+            "calls": 4
+          },
+          {
+            "method": "PUT",
+            "path": "/users/{id}",
+            "summary": "Update user",
+            "tag": "users",
+            "documented": [
+              200,
+              400,
+              404
+            ],
+            "covered": [],
+            "undocumented": [],
+            "calls": 0
+          },
+          {
+            "method": "POST",
+            "path": "/auth/login",
+            "summary": "Log in",
+            "tag": "auth",
+            "documented": [
+              200,
+              401,
+              429
+            ],
+            "covered": [
+              200,
+              401
+            ],
+            "undocumented": [],
+            "calls": 7
+          },
+          {
+            "method": "POST",
+            "path": "/auth/refresh",
+            "summary": "Refresh token",
+            "tag": "auth",
+            "documented": [
+              200,
+              401
+            ],
+            "covered": [],
+            "undocumented": [],
+            "calls": 0
+          }
+        ],
+        "unmatched_calls": {}
+      },
+      "connected": true
+    },
+    {
+      "key": "notifications",
+      "name": "Notifications API",
+      "description": "Email / push, tests not connected yet",
+      "env": "staging",
+      "mark": "notifications",
+      "coverage": null,
+      "connected": false
+    }
+  ]
+}
